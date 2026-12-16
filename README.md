@@ -1,79 +1,94 @@
-# Sistema de Pedidos - Engenharia Reversa
+# Sistema de Pedidos — Engenharia Reversa
 
 ## 🎓 Disciplina
 Arquitetura de Sistemas  
 **Professor:** Dr. Renato William Rodrigues de Souza  
 **Curso:** Análise e Desenvolvimento de Sistemas  
-**Instituição:** IFCE - Campus Boa Viagem  
-
----
+**Instituição:** IFCE — Campus Boa Viagem
 
 ## Sobre o Projeto
 
-Este projeto consiste em um sistema de pedidos simples desenvolvido em HTML, CSS e JavaScript.
+Este projeto consiste em um sistema de pedidos desenvolvido com HTML, CSS e JavaScript. O objetivo foi realizar a análise e refatoração de um sistema existente, melhorando sua organização, arquitetura e separação de responsabilidades.
 
- **Importante:**  
-O sistema foi propositalmente desenvolvido com problemas de organização, design e arquitetura.
+## Problemas identificados
 
----
+Durante a análise do código original, foram identificados os seguintes problemas:
 
-## Objetivo da Atividade
+- Baixa coesão entre as funcionalidades.
+- Alto acoplamento entre partes do sistema.
+- Falta de separação de responsabilidades.
+- Organização inadequada dos arquivos.
+- Dificuldade de manutenção e evolução do código.
 
-O objetivo é aplicar conceitos de:
+## Melhorias realizadas
 
-- Arquitetura de Software  
-- Design de Software  
-- Engenharia Reversa  
-- Padrões de Projeto (Factory e Singleton)  
-- Versionamento com Git  
+O sistema foi reorganizado em módulos, separando as responsabilidades de cada parte.
 
----
+### Nova estrutura
 
-## Desafio
+```text
+projeto/
+├── index.html
+├── style.css
+└── js/
+    ├── main.js
+    ├── models/
+    │   ├── Produto.js
+    │   └── Pedido.js
+    ├── factories/
+    │   ├── ProdutoFactory.js
+    │   └── PedidoFactory.js
+    ├── services/
+    │   └── PedidoService.js
+    ├── repositories/
+    │   └── PedidoRepository.js
+    └── controllers/
+        └── PedidoController.js
+```
 
-Você deverá:
+### Separação de responsabilidades
 
-1. Analisar o sistema existente  
-2. Identificar problemas estruturais  
-3. Propor melhorias  
-4. Refatorar o código  
-5. Aplicar padrões de projeto  
-6. Utilizar Git corretamente durante o processo  
+- **Models:** representam os dados e as regras principais de Produto e Pedido.
+- **Factories:** responsáveis pela criação dos objetos.
+- **Services:** concentram a lógica de gerenciamento dos pedidos.
+- **Repositories:** responsáveis pela persistência dos dados utilizando LocalStorage.
+- **Controllers:** fazem a comunicação entre a interface e as funcionalidades do sistema.
+- **Main:** realiza a inicialização da aplicação.
 
----
-
-## O que analisar
-
-Durante a análise, identifique problemas relacionados a:
-
-- Baixa coesão  
-- Alto acoplamento  
-- Falta de separação de responsabilidades  
-- Duplicação de código  
-- Organização do sistema  
-
----
-
-## Implementações obrigatórias
-
-Você deve aplicar no sistema:
+## Padrões de Projeto aplicados
 
 ### Factory
-Utilizar para criação de objetos (ex: produtos, pedidos)
+
+Foi utilizado o padrão Factory para centralizar a criação de objetos, evitando que a lógica de instanciação fique espalhada pelo sistema.
+
+Foram criadas duas classes:
+- ProdutoFactory
+- PedidoFactory
 
 ### Singleton
-Utilizar para garantir uma única instância (ex: controle do pedido ou persistência)
 
----
+O padrão Singleton foi aplicado na classe PedidoService para garantir que o sistema utilize uma única instância responsável pelo gerenciamento do pedido atual.
+
+## Tecnologias utilizadas
+
+- HTML5
+- CSS3
+- JavaScript (ES Modules)
+- Git
+- GitHub
+- LocalStorage
 
 ## Como executar o projeto
 
-1. Baixe ou clone o repositório  
-2. Abra o arquivo `index.html` no navegador  
+1. Clone ou baixe o repositório.
+2. Abra a pasta do projeto no Visual Studio Code.
+3. Execute o projeto utilizando um servidor HTTP local.
+4. Abra o endereço disponibilizado pelo servidor no navegador.
 
----
+## Versionamento
 
-## 💻 Como clonar o repositório
+O Git foi utilizado para acompanhar as alterações realizadas durante o processo de refatoração, mantendo o histórico de desenvolvimento do projeto.
 
-```bash
-git clone LINK_DO_REPOSITORIO
+## Objetivo final
+
+Aplicar conceitos de Engenharia Reversa, Arquitetura de Software, Design de Software e padrões de projeto, tornando o sistema mais organizado, modular e fácil de manter.

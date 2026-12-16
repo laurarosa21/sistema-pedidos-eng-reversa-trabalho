@@ -1,40 +1,48 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <title>Pastelaria do Zé</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastelaria do Zé</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
-  <h1>🍴 Sistema de Pedidos</h1>
+    <div class="container">
+        <h1>🍴 Sistema de Pedidos</h1>
 
-  <div class="form">
-    <select id="produto">
-      <option value="pastel">Pastel</option>
-      <option value="caldo">Caldo</option>
-      <option value="refrigerante">Refrigerante</option>
-      <option value="suco">Suco</option>
-    </select>
+        <div class="form">
+            <select id="produto">
+                <option value="pastel">Pastel</option>
+                <option value="caldo">Caldo</option>
+                <option value="refrigerante">Refrigerante</option>
+                <option value="suco">Suco</option>
+            </select>
 
-    <input type="number" id="qtd" placeholder="Quantidade">
+            <input
+                type="number"
+                id="qtd"
+                placeholder="Quantidade"
+                min="1"
+                step="1"
+            >
 
-    <button onclick="adicionar()">Adicionar</button>
-    <button onclick="finalizar()">Finalizar Pedido</button>
-  </div>
+            <button id="adicionar">Adicionar</button>
+            <button id="finalizar">Finalizar Pedido</button>
+        </div>
 
-  <div class="lista">
-    <h2>Itens</h2>
-    <ul id="lista"></ul>
-  </div>
+        <div class="lista">
+            <h2>Itens</h2>
+            <ul id="lista"></ul>
+        </div>
 
-  <div class="total">
-    <h2>Total: R$ <span id="total">0</span></h2>
-  </div>
-</div>
+        <div class="total">
+            <h2>Total: R$ <span id="total">0.00</span></h2>
+        </div>
+    </div>
 
-<script type="module" src="js/main.js"></script>
+    <script type="module" src="js/main.js"></script>
 
 </body>
 </html>
